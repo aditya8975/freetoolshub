@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #F5F5FA;
+    color: #16161D;
+    -webkit-font-smoothing: antialiased;
+  }
+  .dark body {
+    background-color: #0b0f19;
+    color: #f1f5f9;
+  }
+}
+
+.mega-menu-enter {
+  animation: megaFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes megaFadeIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.tool-card {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.tool-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px -10px rgba(22, 22, 29, 0.12);
+}
+
+.a4-paper {
+  width: 100%;
+  max-width: 794px;
+  min-height: 980px;
+  background: #ffffff;
+  color: #111827;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+}
+
+/* Custom thin scrollbar for mega-menu and editor */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+.dark ::-webkit-scrollbar-thumb { background: #334155; }
+
+@media print {
+  body * { visibility: hidden; }
+  #print-area, #print-area * { visibility: visible; }
+  #print-area {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 12mm;
+    box-shadow: none !important;
+    background: #fff !important;
+    color: #111 !important;
+  }
+}

@@ -1,0 +1,85 @@
+
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+build/
+.next/
+out/
+coverage/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Cache
+.cache/
+.parcel-cache/
+.eslintcache
+.vite/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE and editors
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# React / Next.js
+.next/
+.vercel/
+
+# Testing
+coverage/
+.nyc_output/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+
+# TypeScript
+*.tsbuildinfo
+
+# Miscellaneous
+*.local
+```
+
+### Important notes
+
+- `node_modules/` – Don't push installed dependencies to GitHub.
+- `.env` – Keeps API keys and secrets private.
+- `dist/` and `build/` – Excludes generated production builds.
+- `.next/` – Excludes Next.js generated files.
+- `coverage/` – Excludes test coverage reports.
+
+**Tip:** Commit your `.env.example` file so other developers know which environment variables they need.
+
+If files are already tracked by Git, run:
+
+```bash
+git rm -r --cached node_modules
+git rm --cached .env
+git add .gitignore
+git commit -m "Add gitignore"
+```
